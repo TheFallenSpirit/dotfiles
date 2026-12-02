@@ -1,0 +1,275 @@
+[bar]
+order = [ "Master" ]
+
+    [bar.Master]
+    background_opacity = 0.4999999888241291
+    center = [ "active_window" ]
+    end = [ "tray", "privacy", "media", "volume", "brightness", "group:g1" ]
+    margin_ends = 0
+    padding = 8
+    start = [ "clock", "workspaces", "group:g2" ]
+    thickness = 30
+
+        [bar.Master.monitor.HDMI-A-1]
+        enabled = false
+
+        [[bar.Master.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "bar", "bluetooth", "notifications", "session" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.Master.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "cpu", "ram", "sysmon", "temp" ]
+        opacity = 1.0
+        padding = 6.0
+
+[brightness]
+enable_ddcutil = true
+
+[control_center]
+hidden_tabs = [ "power", "screen-time" ]
+
+[desktop_widgets]
+enabled = false
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-2", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 540.0
+    cy = 1738.0
+    output = "HDMI-A-1"
+    placement_height = 1920.0
+    placement_width = 1080.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[notification]
+history_retention_hours = 12
+
+[osd.kinds]
+media = false
+media_volume = false
+
+[plugins]
+enabled = [ "noctalia/timer", "noctalia/world_clock", "icefish/phone-connect" ]
+
+[shell.greeter_sync]
+auto_sync = true
+
+[shell.panel]
+open_near_click_control_center = true
+session_placement = "floating"
+session_position = "center"
+
+[shell.session]
+grid = true
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    command = "hyprshutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    label = "Suspend"
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    command = "hyprshutdown -t 'Rebooting...' -p 'systemctl reboot'"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "secondary"
+
+    [[shell.session.actions]]
+    action = "command"
+    command = "hyprshutdown -t 'Rebooting to UEFI/BIOS...' -p 'systemctl reboot --firmware-setup'"
+    countdown_seconds = 3.0
+    enabled = true
+    label = "Reboot to UEFI"
+    shortcut = "5"
+    variant = "secondary"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    command = "hyprshutdown -t 'Shutting down...' -p 'systemctl poweroff'"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "6"
+    variant = "destructive"
+
+[system.monitor]
+cpu_temp_activity_threshold = 70
+cpu_temp_critical_threshold = 90
+gpu_temp_activity_threshold = 65
+
+[theme]
+community_palette = "Lilac AMOLED"
+pure_black_dark = true
+source = "community"
+
+    [theme.templates]
+    builtin_ids = [ "ghostty", "kitty" ]
+
+[wallpaper.default]
+path = "/home/fallen/Pictures/wallpaper.jpg"
+
+[wallpaper.last]
+path = "/home/fallen/Pictures/wallpaper.jpg"
+
+[wallpaper.monitors.DP-2]
+path = "/home/fallen/Pictures/wallpaper.jpg"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "/home/fallen/Pictures/wallpaper.jpg"
+
+[widget.active_window]
+capsule = true
+max_length = 400
+min_length = 20
+
+[widget.bar]
+enable_scroll = false
+type = "icefish/phone-connect:bar"
+
+[widget.brightness]
+capsule = true
+
+[widget.clock]
+capsule = true
+
+[widget.media]
+capsule = true
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+
+[widget.privacy]
+capsule = true
+hide_inactive = true
+
+[widget.sysmon]
+stat = "gpu_usage"
+
+[widget.temp]
+visualization = "none"
+
+[widget.tray]
+capsule = true
+drawer = true
+
+[widget.volume]
+capsule = true
+
+[widget.workspaces]
+capsule = true

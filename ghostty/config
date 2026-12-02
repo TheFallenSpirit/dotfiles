@@ -1,0 +1,9 @@
+theme = noctalia
+confirm-close-surface = false
+
+background-blur = 60
+background-opacity = 0.5
+
+maximize = true
+window-padding-x = 12
+window-padding-y = 12

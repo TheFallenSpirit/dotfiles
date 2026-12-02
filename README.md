@@ -36,12 +36,6 @@ auth        optional      pam_gnome_keyring.so
 session     optional      pam_gnome_keyring.so      auto_start
 ```
 
-Install custom screenshare picker (**Hyprland only**)
-```fish
-yay -S hyprland-preview-share-picker-git
-```
-
-
 ### ASUS Laptop Exclusive Stuff
 ```fish
 yay -S asusctl rog-control-center vulkan-radeon nvidia-utils vulkan-icd-loader
